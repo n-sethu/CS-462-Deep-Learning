@@ -1624,7 +1624,7 @@ Artifact: `results/adaptation/threshold_metrics.csv`.
 - Original fitted-system contrasts use paired image resampling, 2,000 draws, seed 20261103, and 2.5th/97.5th percentile bounds. Paired scores and error targets share each draw. Pooled original corruption contrasts cluster by source image ID.
 - H1 compares validation-selected C and B MLPs on clean test. A negative difference and an interval wholly below zero are required. Report detector seeds 11/22/33 separately as a sensitivity check.
 - The ten-ensemble analysis resamples paired ensemble effects with replacement, 20,000 draws (summary seed 20261109), and reports pointwise percentile intervals. Figures using the forest helper use seed 42. Tables also retain mean, sample SD, median, negative-count frequency, Student-t intervals and exact sign-test p-values.
-- Adaptation reports original B−A, adapted B−A, and Gamma using shared paired draws across all four scores. Member swap and logit studies use 10,000 ensemble bootstrap draws.
+- Adaptation reports original B−A, adapted B−A, and Gamma using shared paired draws across all four scores. Member swap, margin and logit studies use 10,000 ensemble bootstrap draws.
 - Shared CIFAR-10 splits and test images constrain inference to variation across trained ensembles conditional on this dataset and architecture. Secondary comparisons are numerous and unadjusted.
 
 The ten new ensembles each trained three fresh CNNs and fit their own geometry, normalization, and detectors on the same fixed data partitions. The table shows mean selected-MLP AURC differences and pointwise 95% percentile intervals from 20,000 ensemble resamples. Negative differences favor the added feature.
@@ -1651,6 +1651,16 @@ Clean-trained MLP B improved on A in all ten ensembles at every tested blur/JPEG
 The original LR clean B−A estimate is identical in the final and adaptation comparisons. The final 95% interval just excludes zero (upper bound −0.000005708), while the adaptation analysis using a different bootstrap seed includes zero (upper bound +0.000005551). Describe this as sensitivity near zero. For the ten fresh ensembles, the clean selected-MLP C−B percentile interval has a small positive lower endpoint, while its Student-t sensitivity interval crosses zero. Neither supports H1.
 
 The copied publication plots show the exported ensemble summaries. Some figure confidence bounds use a different fixed resampling seed from the effect CSV, as detailed above. No second-dataset transfer run, independent-data confirmation, or measured end-to-end memory benchmark is documented in the reviewed artifacts.
+
+### Contrast definitions and directions
+
+For any fitted detector, $U$ denotes AURC and $E_q$ denotes accepted errors at the matched coverage target $q$. The primary difference is $U_C-U_B$. The adaptation interaction is $\Gamma=(U_{B,\mathrm{adapted}}-U_{A,\mathrm{adapted}})-(U_{B,\mathrm{original}}-U_{A,\mathrm{original}})$. All four scores use the same resampled image indices. A negative $\Gamma$ measures a favorable change in the incremental AURC contrast, and recovery additionally requires the adapted B−A interval to lie below zero.
+
+The adaptation's additional-errors-caught field is $E_q(A)-E_q(B)$, so positive favors B. The member-swap, margin and logit follow-up signed error-count contrasts instead use $E_{0.9}(\mathrm{model})-E_{0.9}(\mathrm{reference})$, so negative favors the model. Replication matched-coverage plots labeled additional errors rejected use the reference-minus-model convention.
+
+The permutation diagnostic recomputes $U_C^{\pi}-U_C$ after shuffling only the novelty-variation column across clean test rows, with predictions, targets, and all fitted transforms fixed. The original evaluation uses 100 permutations and seed 20261104, then reports the average increase. It measures detector reliance under the permutation intervention.
+
+Source provenance: `src/final_evaluation.py`, `src/adaptation.py`, `src/analyze_replication.py`, `src/member_swap.py`, `src/margin_followup.py`, `src/logit_ablation.py`.
 
 ## Discussion and limitations evidence
 
