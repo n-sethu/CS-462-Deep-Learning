@@ -36,3 +36,18 @@ __pycache__/
 !/demo/README.md
 
 !results/adaptation/analysis/ANALYSIS.md
+
+# Margin follow-up protocol and generated outputs
+!NEXT_EXPERIMENTS.md
+/results/margin_followup/
+
+# Matched single-member versus mean novelty experiment
+!MEMBER_SWAP.md
+!scripts/member_swap.slurm
+!scripts/member_swap_summary.slurm
+/results/member_swap/
+
+# Keep compact logit-ablation metrics; generated weights and noise caches stay local
+/results/logit_ablation/**/*.pt
+/results/logit_ablation/**/*.npz
+/results/logit_ablation/**/*.lock
