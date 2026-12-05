@@ -1,0 +1,46 @@
+[
+  {
+    "name": "01_primary_ablation.pdf",
+    "caption": "Clean paired feature ablation by detector family. Dots show ten fresh ensemble effects, diamonds their means and bars pointwise ensemble bootstrap intervals. Horizontal axis is ΔAURC × 1,000."
+  },
+  {
+    "name": "02_clean_baselines.pdf",
+    "caption": "Mean clean risk–coverage curves with 10th–90th percentile ensemble spread, and AURC × 1,000 by detector. The spread describes fitted ensembles."
+  },
+  {
+    "name": "03_agreement.pdf",
+    "caption": "Clean paired effects overall, among unanimous examples and among confident-unanimous examples. Horizontal axis is ΔAURC × 1,000."
+  },
+  {
+    "name": "04_shift.pdf",
+    "caption": "Within-condition B−A and C−B for frozen clean-trained detectors. Horizontal axis is ΔAURC × 1,000. Rows identify corruption and severity."
+  },
+  {
+    "name": "05_adaptation.pdf",
+    "caption": "Original and adapted B−A and Gamma across all ten conditions. Horizontal axis is ΔAURC × 1,000. Bars are paired ensemble bootstrap intervals."
+  },
+  {
+    "name": "06_accepted_errors.pdf",
+    "caption": "Additional errors rejected by B versus A at matched 80% and 90% coverage. Dots show paired counts per fresh ensemble and condition."
+  },
+  {
+    "name": "07_frozen_thresholds.pdf",
+    "caption": "Coverage and accepted error risk by condition using clean-validation thresholds. Both axes are fractions where shown."
+  },
+  {
+    "name": "08_geometry_depth.pdf",
+    "caption": "Geometry and depth comparisons against original stage-4 Euclidean novelty. Horizontal axis is ΔAURC × 1,000."
+  },
+  {
+    "name": "09_diagnostics.pdf",
+    "caption": "Novelty discrimination, feature correlations and permutation reliance. Consult the displayed panel axes for the corresponding statistic."
+  },
+  {
+    "name": "10_seed_cost.pdf",
+    "caption": "Detector seed sensitivity and synchronized inference timing. Timing is specific to the recorded hardware and batch configuration."
+  },
+  {
+    "name": "clean_risk_coverage.png",
+    "caption": "Original ensemble clean risk versus coverage using fixed ensemble predictions. Both axes are fractions."
+  }
+]
